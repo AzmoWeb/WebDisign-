@@ -35,3 +35,8 @@ export const IconStar = ({ className = "h-4 w-4", fill = 1 }: P & { fill?: numbe
 export const IconFilter = ({ className = "h-4 w-4" }: P) => (
   <svg viewBox="0 0 24 24" className={className} {...base}><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
 );
+export const IconFacebook = ({ className = "h-5 w-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} aria-hidden="true" fill="currentColor">
+    <path d="M12 2a10 10 0 0 0-1.56 19.88v-7H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.88h-2.34v7A10 10 0 0 0 12 2Z" />
+  </svg>
+);

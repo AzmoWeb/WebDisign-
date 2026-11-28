@@ -177,6 +177,7 @@ export function StoreEditor({ initial }: { initial: StoreInfo }) {
       <T label="E-mail public (facultatif)" value={v.email} max={160} onChange={(t) => up({ email: t || null })} />
       <div className="md:col-span-2"><T label="Lien Google Maps" value={v.mapsUrl} max={500} onChange={(t) => up({ mapsUrl: t })} /></div>
       <div className="md:col-span-2"><T label="Présentation (page Notre magasin)" value={v.description} max={2000} area onChange={(t) => up({ description: t || null })} /></div>
+      <div className="md:col-span-2"><T label="Page Facebook (https://www.facebook.com/…)" value={v.facebookUrl} max={300} onChange={(t) => up({ facebookUrl: t || null })} /></div>
       <div className="md:col-span-2"><BrandsField initial={v.brands ?? []} onChange={(brands) => up({ brands })} /></div>
 
       <fieldset className="md:col-span-2">

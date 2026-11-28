@@ -76,6 +76,8 @@ export type StoreInfo = {
   hours: OpeningHours | null;
   hoursNote: string | null;
   description: string | null;
+  /** Page Facebook du magasin (affichée dans « Suivez-nous » si renseignée). */
+  facebookUrl: string | null;
   /** Marques distribuées en magasin (liste fournie par la commerçante). */
   brands: string[];
 };

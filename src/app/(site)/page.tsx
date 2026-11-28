@@ -47,13 +47,13 @@ export default async function HomePage() {
       {/* HERO */}
       <section className="relative" aria-labelledby="hero-title">
         <div className="grid lg:min-h-[min(84vh,52rem)] lg:grid-cols-12">
-          <div className="order-2 flex flex-col justify-end px-4 pt-10 pb-14 md:px-8 lg:order-1 lg:col-span-5 lg:justify-center lg:py-20 lg:pr-12 lg:pl-12 xl:pl-[max(3rem,calc((100vw-90rem)/2+3rem))]">
+          <div className="order-2 flex min-w-0 flex-col justify-end px-4 pt-10 pb-14 md:px-8 lg:order-1 lg:col-span-5 lg:justify-center lg:py-20 lg:pr-10 lg:pl-12 xl:pl-[max(3rem,calc((100vw-90rem)/2+3rem))]">
             <p className="label text-mist animate-fade-up">Aux Jolis Pas · Bar-sur-Seine</p>
-            <h1 id="hero-title" className="display mt-5 text-[2.9rem] uppercase sm:text-[3.4rem] xl:text-[4.1rem] animate-fade-up [animation-delay:80ms]">
+            <h1 id="hero-title" className="display mt-5 text-[2.9rem] uppercase sm:text-[3.4rem] lg:text-[clamp(2.8rem,4.1vw,4.3rem)] animate-fade-up [animation-delay:80ms] [text-wrap:balance]">
               {hero.title}
             </h1>
             <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-graphite animate-fade-up [animation-delay:160ms]">{hero.subtitle}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row animate-fade-up [animation-delay:240ms]">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-start animate-fade-up [animation-delay:240ms] [&>a]:justify-center">
               <Link href={hero.primaryHref} className="btn btn-primary">
                 {hero.primaryLabel}
               </Link>
