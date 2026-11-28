@@ -27,8 +27,10 @@ export const STORE_DEFAULTS: StoreInfo = {
   ],
   hoursNote: null,
   description: null,
+  facebookUrl: null,
   // Marques indiquées par la commerçante (orthographe à confirmer pour certaines)
-  brands: ["Dorking", "Suave", "Infini", "Arima", "Altex", "Or'lando", "Madison", "Moran's", "Romika", "Artika"],
+  // + marques relevées sur les boîtes en rayon (photos du 28/11/2026)
+  brands: ["Dorking", "Fluchos", "Tamaris", "Romika", "Josef Seibel", "Arima", "Altex", "Moran's", "Madison", "Patricia Miller", "Esprit", "Geo Reino", "Ara", "Jana", "Artika", "Soir & Matin", "Lollipops", "Suave", "Infini", "Or'lando"],
 };
 
 export const directionsUrl = (s: StoreInfo) =>

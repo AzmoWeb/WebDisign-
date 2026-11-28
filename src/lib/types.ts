@@ -76,6 +76,8 @@ export type StoreInfo = {
   hours: OpeningHours | null;
   hoursNote: string | null;
   description: string | null;
+  /** Page Facebook du magasin (affichée dans « Suivez-nous » si renseignée). */
+  facebookUrl: string | null;
   /** Marques distribuées en magasin (liste fournie par la commerçante). */
   brands: string[];
 };
@@ -131,6 +133,9 @@ export type ReviewsSettings = {
   manualCheckedAt: string | null;
 };
 
+export type PromoBannerSettings = { kicker: string; title: string; text: string; ctaLabel: string; ctaHref: string; highlight: boolean };
+export type ReservationSettings = { enabled: boolean; holdHours: number };
+
 export type SiteSettings = {
   announcement: AnnouncementSettings;
   hero: HeroSettings;
@@ -139,6 +144,8 @@ export type SiteSettings = {
   shipping: ShippingSettings;
   reviews: ReviewsSettings;
   storeIntro: { title: string; text: string; imageUrl: string | null };
+  promoBanner: PromoBannerSettings;
+  reservation: ReservationSettings;
 };
 
 export type CartLine = { productId: string; variantId: string; quantity: number };

@@ -40,20 +40,20 @@ export default async function HomePage() {
     getProducts({ collection: "promotions" }),
     getReviews(settings),
   ]);
-  const { hero, campaign, storeIntro, store } = settings;
+  const { hero, campaign, storeIntro, store, promoBanner } = settings;
 
   return (
     <>
       {/* HERO */}
       <section className="relative" aria-labelledby="hero-title">
         <div className="grid lg:min-h-[min(84vh,52rem)] lg:grid-cols-12">
-          <div className="order-2 flex flex-col justify-end px-4 pt-10 pb-14 md:px-8 lg:order-1 lg:col-span-5 lg:justify-center lg:py-20 lg:pr-12 lg:pl-12 xl:pl-[max(3rem,calc((100vw-90rem)/2+3rem))]">
+          <div className="order-2 flex min-w-0 flex-col justify-end px-4 pt-10 pb-14 md:px-8 lg:order-1 lg:col-span-5 lg:justify-center lg:py-20 lg:pr-10 lg:pl-12 xl:pl-[max(3rem,calc((100vw-90rem)/2+3rem))]">
             <p className="label text-mist animate-fade-up">Aux Jolis Pas · Bar-sur-Seine</p>
-            <h1 id="hero-title" className="display mt-5 text-[2.9rem] uppercase sm:text-[3.4rem] xl:text-[4.1rem] animate-fade-up [animation-delay:80ms]">
+            <h1 id="hero-title" className="display mt-5 text-[2.9rem] uppercase sm:text-[3.4rem] lg:text-[clamp(2.8rem,4.1vw,4.3rem)] animate-fade-up [animation-delay:80ms] [text-wrap:balance]">
               {hero.title}
             </h1>
             <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-graphite animate-fade-up [animation-delay:160ms]">{hero.subtitle}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row animate-fade-up [animation-delay:240ms]">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:flex-col lg:items-start animate-fade-up [animation-delay:240ms] [&>a]:justify-center">
               <Link href={hero.primaryHref} className="btn btn-primary">
                 {hero.primaryLabel}
               </Link>
@@ -72,16 +72,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 1. GRANDE BANNIÈRE */}
-      <section className="container-site mt-20 md:mt-28" aria-label="Promotions en cours">
-        <Link href="/promotions" className="group relative block overflow-hidden bg-ink text-ivory">
+      {/* 1. GRANDE BANNIÈRE (promotions / soldes, modifiable dans l'administration) */}
+      <section className="container-site mt-20 md:mt-28" aria-label={promoBanner.title}>
+        <Link href={promoBanner.ctaHref} className={`group relative block overflow-hidden text-ivory ${promoBanner.highlight ? "bg-oxblood" : "bg-ink"}`}>
           <div className="grid md:grid-cols-2">
             <div className="relative order-2 flex flex-col justify-center px-7 py-12 md:order-1 md:px-14 md:py-20">
-              <p className="label text-ivory/60">Sélection</p>
-              <p className="display mt-4 text-[2.4rem] leading-[1.02] md:text-[3.5rem]">Promotions</p>
-              <p className="mt-5 max-w-sm text-ivory/70">Une sélection de modèles femme et homme à prix réduits, dans la limite des stocks disponibles.</p>
+              {promoBanner.kicker && <p className="label text-ivory/70">{promoBanner.kicker}</p>}
+              <p className={`display mt-4 leading-[1.02] ${promoBanner.highlight ? "text-[3rem] uppercase md:text-[4.5rem]" : "text-[2.4rem] md:text-[3.5rem]"}`}>{promoBanner.title}</p>
+              {promoBanner.text && <p className="mt-5 max-w-sm text-ivory/75">{promoBanner.text}</p>}
               <span className="mt-8 inline-flex items-center gap-3 text-xs tracking-[0.18em] uppercase">
-                Voir les promotions <IconArrow className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1.5" />
+                {promoBanner.ctaLabel} <IconArrow className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1.5" />
               </span>
             </div>
             <div className="relative order-1 aspect-[16/10] overflow-hidden md:order-2 md:aspect-auto md:min-h-[26rem]">

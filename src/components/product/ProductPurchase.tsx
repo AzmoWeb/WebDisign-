@@ -5,8 +5,10 @@ import { useCart } from "@/components/cart/CartProvider";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import { FavoriteButton } from "./FavoriteButton";
 import { ProductGallery } from "./ProductGallery";
+import { StockAlert } from "./StockAlert";
+import { ReserveInStore } from "./ReserveInStore";
 
-export function ProductPurchase({ product: p, children }: { product: Product; children: React.ReactNode }) {
+export function ProductPurchase({ product: p, children, reservation, storeAddress }: { product: Product; children: React.ReactNode; reservation: { enabled: boolean; holdHours: number }; storeAddress: string }) {
   const colors = useMemo(() => [...new Map(p.variants.map((v) => [v.color, v.colorHex])).entries()].map(([name, hex]) => ({ name, hex })), [p.variants]);
   const [color, setColor] = useState(colors[0]?.name ?? "");
   const [variantId, setVariantId] = useState<string | null>(null);
@@ -17,6 +19,8 @@ export function ProductPurchase({ product: p, children }: { product: Product; ch
   const { choices } = useConsent();
 
   const variants = p.variants.filter((v) => v.color === color);
+  // Accessoires (sacs) : taille unique, sans grille de pointures
+  const oneSize = p.variants.length > 0 && p.variants.every((v) => !Number.isFinite(parseFloat(v.size)));
   const selected = variants.find((v) => v.id === variantId) ?? null;
   const colorHex = colors.find((c) => c.name === color)?.hex ?? "#1a1816";
   const images = p.images.filter((i) => !i.color || i.color === color);
@@ -53,10 +57,10 @@ export function ProductPurchase({ product: p, children }: { product: Product; ch
 
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-      <div className="lg:col-span-7">
+      <div className="min-w-0 lg:col-span-7">
         <ProductGallery images={images.length ? images : p.images} demoShape={p.demoShape} colorHex={colorHex} name={p.name} />
       </div>
-      <div className="lg:col-span-5">
+      <div className="min-w-0 lg:col-span-5">
         <div className="lg:sticky lg:top-36">
           {children}
 
@@ -79,9 +83,9 @@ export function ProductPurchase({ product: p, children }: { product: Product; ch
           <fieldset className="mt-8">
             <div className="flex items-baseline justify-between">
               <legend className="text-sm">
-                Pointure {selected && <span className="text-graphite">: {selected.size}</span>}
+                {oneSize ? "Taille" : "Pointure"} {selected && <span className="text-graphite">: {selected.size === "TU" ? "unique" : selected.size}</span>}
               </legend>
-              <span className="text-xs text-mist">Pointures françaises (EU)</span>
+              {!oneSize && <span className="text-xs text-mist">Pointures françaises (EU)</span>}
             </div>
             <div id="size-picker" tabIndex={-1} className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-6" role="radiogroup" aria-label="Choisir une pointure" aria-invalid={Boolean(error && !selected)}>
               {variants.map((v) => {
@@ -120,6 +124,21 @@ export function ProductPurchase({ product: p, children }: { product: Product; ch
               {added ? "Ajouté au panier" : outOfStock ? "Épuisé" : "Ajouter au panier"}
             </button>
             <FavoriteButton productId={p.id} name={p.name} className="h-[3.25rem] w-[3.25rem] border border-line" />
+          </div>
+          {reservation.enabled && !outOfStock && (
+            <ReserveInStore
+              variant={selected}
+              productName={p.name}
+              holdHours={reservation.holdHours}
+              storeAddress={storeAddress}
+              onNeedSize={() => {
+                setError("Choisissez d'abord votre pointure.");
+                document.getElementById("size-picker")?.focus();
+              }}
+            />
+          )}
+          <div className="mt-4">
+            <StockAlert key={color} soldOut={variants.filter((v) => v.stock === 0)} />
           </div>
           {p.isDemo && <p className="mt-3 text-xs text-[#6b5320]">Article de démonstration : il peut être placé dans le panier pour tester le parcours, mais ne peut pas être commandé.</p>}
         </div>

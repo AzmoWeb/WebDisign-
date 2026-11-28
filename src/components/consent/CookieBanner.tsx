@@ -60,7 +60,7 @@ export function CookieBanner() {
   }, [panelOpen, choices]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!panelOpen) return;
     const prev = document.activeElement as HTMLElement | null;
     dialogRef.current?.querySelector<HTMLElement>("button")?.focus();
     const onKey = (e: KeyboardEvent) => {
@@ -78,41 +78,48 @@ export function CookieBanner() {
       document.removeEventListener("keydown", onKey);
       prev?.focus?.();
     };
-  }, [open, panelOpen, consent, closePanel]);
+  }, [panelOpen, consent, closePanel]);
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end justify-center bg-ink/35 p-0 sm:items-center sm:p-6 animate-fade" data-testid="cookie-layer">
+    <div
+      className={
+        panelOpen
+          ? "fixed inset-0 z-[100] flex items-end justify-center bg-ink/35 p-0 sm:items-center sm:p-6 animate-fade"
+          : "pointer-events-none fixed inset-x-0 bottom-0 z-[100] flex justify-start p-0 sm:bottom-5 sm:left-5 sm:right-auto sm:p-0"
+      }
+      data-testid="cookie-layer"
+    >
       <div
         ref={dialogRef}
         role="dialog"
-        aria-modal="true"
+        aria-modal={panelOpen ? "true" : "false"}
         aria-labelledby="cookie-title"
-        className={`relative max-h-[92dvh] w-full overflow-y-auto bg-paper text-ink shadow-[0_24px_80px_-20px_rgba(20,18,16,0.35)] sm:rounded-[6px] animate-fade-up ${panelOpen ? "sm:max-w-2xl" : "sm:max-w-xl"}`}
+        className={`pointer-events-auto relative max-h-[92dvh] w-full overflow-y-auto border border-line bg-paper text-ink shadow-[0_24px_80px_-20px_rgba(20,18,16,0.45)] sm:rounded-[6px] animate-fade-up ${panelOpen ? "sm:max-w-2xl" : "sm:w-[26rem]"}`}
       >
         {!panelOpen ? (
-          <div className="px-6 pt-8 pb-6 sm:px-10 sm:pt-10 sm:pb-9">
+          <div className="px-5 pt-6 pb-5 sm:px-7 sm:pt-7 sm:pb-6">
             <p className="label text-mist">Cookies</p>
-            <h2 id="cookie-title" className="display mt-3 text-[1.9rem] sm:text-[2.2rem]">
+            <h2 id="cookie-title" className="display mt-2 text-[1.55rem] leading-tight sm:text-[1.7rem]">
               Nous respectons votre confidentialité
             </h2>
-            <p className="mt-5 text-[0.95rem] leading-relaxed text-graphite">
+            <p className="mt-3 text-[0.85rem] leading-relaxed text-graphite">
               Aux Jolis Pas utilise des cookies pour assurer le bon fonctionnement de sa boutique, améliorer votre expérience de navigation et, avec votre accord, mesurer son audience et personnaliser certains contenus. Vous pouvez accepter, refuser ou personnaliser vos préférences à tout moment.
             </p>
-            <p className="mt-3 text-sm text-mist">
+            <p className="mt-2 text-xs text-mist">
               <Link href="/politique-cookies" className="link-static">
                 En savoir plus sur notre politique de cookies
               </Link>
             </p>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <button type="button" className="btn btn-primary w-full" onClick={() => save(ALL_GRANTED, "accept_all")} data-testid="cookie-accept">
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
+              <button type="button" className="btn btn-primary w-full px-3" onClick={() => save(ALL_GRANTED, "accept_all")} data-testid="cookie-accept">
                 Tout accepter
               </button>
-              <button type="button" className="btn btn-primary w-full" onClick={() => save(ALL_DENIED, "reject_all")} data-testid="cookie-reject">
+              <button type="button" className="btn btn-primary w-full px-3" onClick={() => save(ALL_DENIED, "reject_all")} data-testid="cookie-reject">
                 Tout refuser
               </button>
-              <button type="button" className="btn btn-outline w-full sm:col-span-2" onClick={openPreferences} data-testid="cookie-customize">
+              <button type="button" className="btn btn-outline col-span-2 w-full" onClick={openPreferences} data-testid="cookie-customize">
                 Personnaliser mes choix
               </button>
             </div>

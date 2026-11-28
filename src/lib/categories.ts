@@ -10,6 +10,7 @@ export const DEFAULT_CATEGORIES: Category[] = [
   { slug: "sandales", name: "Sandales", gender: "femme", position: 6 },
   { slug: "chaussures-de-ville", name: "Chaussures de ville", gender: "femme", position: 7 },
   { slug: "chaussons", name: "Chaussons", gender: "femme", position: 8 },
+  { slug: "sacs-a-main", name: "Sacs à main", gender: "femme", position: 9 },
   { slug: "baskets", name: "Baskets", gender: "homme", position: 1 },
   { slug: "chaussures-de-ville", name: "Chaussures de ville", gender: "homme", position: 2 },
   { slug: "mocassins", name: "Mocassins", gender: "homme", position: 3 },
