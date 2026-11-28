@@ -19,7 +19,7 @@ alter default privileges in schema public grant all on tables to anon, authentic
 alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;
 alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
 `);
-for (const f of ["0001_schema.sql", "0002_seed_categories.sql", "0003_google_reviews.sql", "0004_shipping_methods.sql", "0005_alerts_promos_reservations.sql"]) await db.exec(readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), "utf8"));
+for (const f of ["0001_schema.sql", "0002_seed_categories.sql", "0003_google_reviews.sql", "0004_shipping_methods.sql", "0005_alerts_promos_reservations.sql", "0006_sacs_a_main.sql"]) await db.exec(readFileSync(new URL(`../supabase/migrations/${f}`, import.meta.url), "utf8"));
 
 const q = async (sql, p) => (await db.query(sql, p)).rows;
 const as = async (role, uid, fn) => {

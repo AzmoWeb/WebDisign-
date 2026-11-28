@@ -19,6 +19,8 @@ export function ProductPurchase({ product: p, children, reservation, storeAddres
   const { choices } = useConsent();
 
   const variants = p.variants.filter((v) => v.color === color);
+  // Accessoires (sacs) : taille unique, sans grille de pointures
+  const oneSize = p.variants.length > 0 && p.variants.every((v) => !Number.isFinite(parseFloat(v.size)));
   const selected = variants.find((v) => v.id === variantId) ?? null;
   const colorHex = colors.find((c) => c.name === color)?.hex ?? "#1a1816";
   const images = p.images.filter((i) => !i.color || i.color === color);
@@ -81,9 +83,9 @@ export function ProductPurchase({ product: p, children, reservation, storeAddres
           <fieldset className="mt-8">
             <div className="flex items-baseline justify-between">
               <legend className="text-sm">
-                Pointure {selected && <span className="text-graphite">: {selected.size}</span>}
+                {oneSize ? "Taille" : "Pointure"} {selected && <span className="text-graphite">: {selected.size === "TU" ? "unique" : selected.size}</span>}
               </legend>
-              <span className="text-xs text-mist">Pointures françaises (EU)</span>
+              {!oneSize && <span className="text-xs text-mist">Pointures françaises (EU)</span>}
             </div>
             <div id="size-picker" tabIndex={-1} className="mt-3 grid grid-cols-5 gap-2 sm:grid-cols-6" role="radiogroup" aria-label="Choisir une pointure" aria-invalid={Boolean(error && !selected)}>
               {variants.map((v) => {
