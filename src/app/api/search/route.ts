@@ -10,7 +10,7 @@ export async function GET(req: Request) {
     slug: p.slug,
     name: p.name,
     brand: p.brand,
-    price: p.priceCents,
+    price: p.priceCents > 0 ? p.priceCents : null,
     sale: effectivePrice(p) < p.priceCents ? effectivePrice(p) : null,
     category: p.categoryName,
     gender: p.gender,

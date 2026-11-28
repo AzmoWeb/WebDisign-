@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import type { CatalogFilters, Category, Product } from "./types";
+import { SHOWCASE_PRODUCTS } from "./showcase-data";
 import { DEMO_PRODUCTS } from "./demo-data";
 import { DEFAULT_CATEGORIES } from "./categories";
 import { applyFilters, sizeOrder } from "./catalog-filters";
@@ -38,14 +39,18 @@ export function mapProductRow(r: any): Product {
 
 /** Tous les produits actifs (catalogue d'une boutique physique : quelques centaines d'articles au plus). */
 export const getAllProducts = cache(async (): Promise<Product[]> => {
+  // Jeu de données fictif réservé aux tests automatisés (parcours panier, filtres…)
+  if (process.env.CATALOG_FIXTURE === "demo") return DEMO_PRODUCTS;
   const sb = supabasePublic();
-  if (!sb) return DEMO_PRODUCTS;
+  // Sans base, ou tant qu'aucun produit n'est saisi : vitrine des vrais modèles photographiés au magasin
+  if (!sb) return SHOWCASE_PRODUCTS;
   const { data, error } = await sb.from("products").select(PRODUCT_SELECT).eq("active", true).order("created_at", { ascending: false });
   if (error) {
     console.error("[catalog] lecture produits impossible", error.message);
     return [];
   }
-  return (data ?? []).map(mapProductRow);
+  const rows = (data ?? []).map(mapProductRow);
+  return rows.length ? rows : SHOWCASE_PRODUCTS;
 });
 
 export const getCategories = cache(async (): Promise<Category[]> => {

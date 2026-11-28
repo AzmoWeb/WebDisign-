@@ -55,6 +55,37 @@ export function ProductPurchase({ product: p, children, reservation, storeAddres
 
   const outOfStock = !p.variants.some((v) => v.stock > 0);
 
+  // Vitrine : vrai modèle du magasin, prix et pointures pas encore en ligne
+  if (p.isShowcase) {
+    const phone = "+33325298632";
+    return (
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="min-w-0 lg:col-span-7">
+          <ProductGallery images={p.images} colorHex={colorHex} name={p.name} />
+        </div>
+        <div className="min-w-0 lg:col-span-5">
+          <div className="lg:sticky lg:top-36">
+            {children}
+            {colors.length > 0 && <p className="mt-8 text-sm">Coloris : <span className="text-graphite">{colors.map((c) => c.name).join(", ")}</span></p>}
+            <div className="mt-8 border border-line bg-paper p-6">
+              <p className="label text-mist">Disponible au magasin</p>
+              <p className="mt-3 leading-relaxed text-graphite">
+                Ce modèle est présenté au magasin. Pour connaître son prix et les pointures disponibles, appelez-nous ou passez l&apos;essayer : {storeAddress}.
+              </p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                <a href={`tel:${phone}`} className="btn btn-primary w-full">Appeler le magasin</a>
+                <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Aux Jolis Pas, ${storeAddress}`)}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline w-full">Itinéraire</a>
+              </div>
+            </div>
+            <div className="mt-4 flex items-center gap-3 text-sm text-graphite">
+              <FavoriteButton productId={p.id} name={p.name} className="h-11 w-11 border border-line" /> Ajouter à mes favoris
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
       <div className="min-w-0 lg:col-span-7">

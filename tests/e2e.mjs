@@ -1,5 +1,5 @@
 // Parcours utilisateur réels dans Chromium (Playwright) contre un serveur lancé.
-// Usage : BASE_URL=http://localhost:3000 node tests/e2e.mjs
+// Usage : CATALOG_FIXTURE=demo npm run build && CATALOG_FIXTURE=demo npm start, puis BASE_URL=http://localhost:3000 node tests/e2e.mjs
 // Pour tester le blocage effectif des scripts, construire avec NEXT_PUBLIC_GA4_ID=G-TEST123 et NEXT_PUBLIC_META_PIXEL_ID=123456.
 import { createRequire } from "node:module";
 // Playwright : `npm i -D playwright && npx playwright install chromium` si absent

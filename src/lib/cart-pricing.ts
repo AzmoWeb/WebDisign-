@@ -27,7 +27,7 @@ export async function priceCart(lines: CartLine[]) {
   for (const l of parsed.data) {
     const p = products.find((x) => x.id === l.productId);
     const v = p?.variants.find((x) => x.id === l.variantId);
-    if (!p || !v) {
+    if (!p || !v || p.isShowcase) {
       issues.push("Un article de votre panier n'est plus disponible et a été retiré.");
       continue;
     }

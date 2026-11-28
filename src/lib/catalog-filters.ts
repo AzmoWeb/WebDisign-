@@ -60,7 +60,7 @@ export function computeFacets(list: Product[]) {
     if (p.brand) brands.add(p.brand);
     categories.set(p.categorySlug, p.categoryName);
     for (const v of p.variants) {
-      sizes.add(v.size);
+      if (v.size) sizes.add(v.size);
       colors.set(v.color, v.colorHex);
     }
     const e = effectivePrice(p);
