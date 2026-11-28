@@ -79,7 +79,7 @@ function FilterBody({ facets, showCategories }: { facets: Facets; showCategories
 
   return (
     <div>
-      <Group title="Pointure">
+      {facets.sizes.length > 0 && <Group title="Pointure">
         <div className="grid grid-cols-5 gap-1.5" role="group" aria-label="Pointures">
           {facets.sizes.map((s) => (
             <button key={s} type="button" aria-pressed={sizes.includes(s)} onClick={() => toggle("pointure", s)}
@@ -88,7 +88,7 @@ function FilterBody({ facets, showCategories }: { facets: Facets; showCategories
             </button>
           ))}
         </div>
-      </Group>
+      </Group>}
       {showCategories && facets.categories.length > 1 && (
         <Group title="Catégorie">
           <ul className="space-y-2.5">
@@ -103,7 +103,7 @@ function FilterBody({ facets, showCategories }: { facets: Facets; showCategories
           </ul>
         </Group>
       )}
-      <Group title="Prix">
+      {facets.priceRange.max > 0 && <Group title="Prix">
         <form
           className="flex items-end gap-3"
           onSubmit={(e) => {
@@ -122,7 +122,7 @@ function FilterBody({ facets, showCategories }: { facets: Facets; showCategories
           </label>
           <button type="submit" className="h-10 border border-ink px-3 text-xs tracking-[0.14em] uppercase hover:bg-ink hover:text-ivory">OK</button>
         </form>
-      </Group>
+      </Group>}
       {facets.brands.length > 0 && (
         <Group title="Marque">
           <ul className="space-y-2.5">

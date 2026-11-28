@@ -39,6 +39,8 @@ export type Product = {
   createdAt: string;
   /** Produit fictif de démonstration — jamais vendable. */
   isDemo: boolean;
+  /** Produit réel présenté en vitrine (photo du magasin), prix et pointures non encore saisis : non vendable en ligne. */
+  isShowcase?: boolean;
   /** Forme utilisée pour l'illustration de démonstration. */
   demoShape?: DemoShape;
 };

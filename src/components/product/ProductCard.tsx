@@ -12,7 +12,7 @@ export function ProductCard({ product: p, priority }: { product: Product; priori
   const secondHex = p.variants.find((v) => v.color === second?.color)?.colorHex;
   const pct = discountPercent(p);
   const colors = [...new Map(p.variants.map((v) => [v.color, v.colorHex])).entries()];
-  const outOfStock = !p.variants.some((v) => v.stock > 0);
+  const outOfStock = !p.isShowcase && !p.variants.some((v) => v.stock > 0);
   return (
     <article className="group relative">
       <Link href={`/produit/${p.slug}`} className="block" tabIndex={-1} aria-hidden="true">

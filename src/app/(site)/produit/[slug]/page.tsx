@@ -52,7 +52,7 @@ export default async function ProductPage({ params }: Props) {
             {p.isNew && <span className="border border-ink px-2 py-0.5 text-[0.65rem] tracking-[0.14em] uppercase">Nouveau</span>}
             {p.isDemo && <span className="bg-[#f3e7c9] px-2 py-0.5 text-[0.65rem] tracking-[0.14em] text-[#4d3a12] uppercase">Démo</span>}
           </div>
-          <p className="mt-1 text-xs text-mist">Prix TTC</p>
+          {!p.isShowcase && <p className="mt-1 text-xs text-mist">Prix TTC</p>}
         </ProductPurchase>
       </div>
 
@@ -97,7 +97,7 @@ export default async function ProductPage({ params }: Props) {
           </ProductRail>
         </section>
       )}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd(p) }} />
+      {!p.isShowcase && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productJsonLd(p) }} />}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { IconClose, IconSearch } from "@/components/ui/Icons";
 import { formatPrice } from "@/lib/money";
 
-type Hit = { slug: string; name: string; brand: string; price: number; sale: number | null; category: string; gender: string };
+type Hit = { slug: string; name: string; brand: string; price: number | null; sale: number | null; category: string; gender: string };
 
 export function SearchBox({ autoFocus, onNavigate, variant = "header" }: { autoFocus?: boolean; onNavigate?: () => void; variant?: "header" | "overlay" }) {
   const router = useRouter();
@@ -111,9 +111,9 @@ export function SearchBox({ autoFocus, onNavigate, variant = "header" }: { autoF
                 >
                   <span>
                     <span className="block text-sm">{h.name}</span>
-                    <span className="block text-xs text-mist">{h.brand} · {h.category} {h.gender}</span>
+                    <span className="block text-xs text-mist">{h.brand ? `${h.brand} · ` : ""}{h.category} {h.gender}</span>
                   </span>
-                  <span className={`shrink-0 text-sm ${h.sale ? "text-oxblood" : ""}`}>{formatPrice(h.sale ?? h.price)}</span>
+                  <span className={`shrink-0 text-sm ${h.sale ? "text-oxblood" : ""}`}>{h.price == null ? "Prix en magasin" : formatPrice(h.sale ?? h.price)}</span>
                 </Link>
               </li>
             ))}

@@ -1,6 +1,7 @@
 import { discountPercent, formatPrice } from "@/lib/money";
 
 export function Price({ priceCents, salePriceCents, size = "md" }: { priceCents: number; salePriceCents: number | null; size?: "md" | "lg" }) {
+  if (priceCents <= 0) return <p className={`text-graphite ${size === "lg" ? "text-xl" : "text-sm"}`}>Prix en magasin</p>;
   const onSale = salePriceCents != null && salePriceCents < priceCents;
   const big = size === "lg";
   return (

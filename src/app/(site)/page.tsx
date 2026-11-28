@@ -33,11 +33,12 @@ function Rail({ products, label }: { products: Product[]; label: string }) {
 
 export default async function HomePage() {
   const settings = await getSettings();
-  const [news, best, featured, promos, reviews] = await Promise.all([
+  const [news, best, featured, promos, all, reviews] = await Promise.all([
     getProducts({ collection: "nouveautes", sort: "nouveautes" }),
     getProducts({ collection: "meilleures-ventes" }),
     getProducts({ collection: "coups-de-coeur" }),
     getProducts({ collection: "promotions" }),
+    getProducts({ sort: "nouveautes" }),
     getReviews(settings),
   ]);
   const { hero, campaign, storeIntro, store, promoBanner } = settings;
@@ -116,6 +117,14 @@ export default async function HomePage() {
         <section className="container-site mt-24 md:mt-32" aria-labelledby="h-nouveautes">
           <div id="h-nouveautes"><SectionHeading kicker="Fraîchement arrivées" title="Nouveautés" href="/nouveautes" /></div>
           <Rail products={news.products.slice(0, 8)} label="Nouveautés" />
+        </section>
+      )}
+
+      {/* Sélection du magasin (tant qu'il n'y a ni meilleures ventes ni coups de cœur) */}
+      {best.products.length === 0 && featured.products.length === 0 && all.products.length > 0 && (
+        <section className="container-site mt-24 md:mt-32" aria-label="En ce moment au magasin">
+          <SectionHeading kicker="Femme & homme" title="En ce moment au magasin" href="/femme" linkLabel="Voir la boutique" />
+          <Rail products={all.products.slice(0, 12)} label="En ce moment au magasin" />
         </section>
       )}
 
